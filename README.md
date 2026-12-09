@@ -40,6 +40,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 | [`trien-khai-microsoft-purview-information-protection-phan-1/`](trien-khai-microsoft-purview-information-protection-phan-1/) | [Purview Information Protection - Phần 1: Chuẩn bị thiết bị](https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-1/) |
 | [`trien-khai-microsoft-purview-information-protection-phan-2/`](trien-khai-microsoft-purview-information-protection-phan-2/) | [Purview Information Protection - Phần 2: Label và DLP](https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-2/) |
 | [`tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/`](tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/) | [Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót](https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/) |
+| [`xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/`](xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/) | [Microsoft Sentinel: Dựng SIEM và tạo analytics rules từ đầu](https://www.khongkho.com/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/) |
 | [`xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id/`](xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id/) | [Microsoft Entra ID: Xây dựng nền tảng Zero Trust từ đầu](https://www.khongkho.com/xay-dung-zero-trust-tu-dau-voi-microsoft-entra-id/) |
 <!-- POSTS:END -->
 

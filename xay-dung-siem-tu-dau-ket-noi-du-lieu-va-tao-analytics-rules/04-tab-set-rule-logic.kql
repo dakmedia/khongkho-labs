@@ -1,0 +1,21 @@
+// Bài: Microsoft Sentinel: Dựng SIEM và tạo analytics rules từ đầu
+// Nguồn: https://www.khongkho.com/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/
+// Phần: Tab Set rule logic
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+AuditLogs
+| where TimeGenerated > ago(1d)
+| where OperationName == "Add member to role"
+| where TargetResources has "Global Administrator"
+// TimeGenerated là UTC; Việt Nam là UTC+7 và không có giờ mùa hè
+| extend LocalTime = TimeGenerated + 7h
+| extend
+    Actor = tostring(InitiatedBy.user.userPrincipalName),
+    TargetUser = tostring(TargetResources[0].userPrincipalName),
+    TargetUserId = tostring(TargetResources[0].id),
+    HourOfDay = hourofday(LocalTime),
+    DayOfWeek = dayofweek(LocalTime)
+| where HourOfDay < 8 or HourOfDay >= 18
+    or DayOfWeek in (0d, 6d)   // 0d = Chủ nhật, 6d = Thứ 7
+| project TimeGenerated, LocalTime, Actor, TargetUser, TargetUserId,
+          HourOfDay, DayOfWeek, OperationName, Result

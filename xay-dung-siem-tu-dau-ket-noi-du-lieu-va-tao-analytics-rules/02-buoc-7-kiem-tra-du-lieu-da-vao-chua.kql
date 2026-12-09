@@ -1,0 +1,9 @@
+// Bài: Microsoft Sentinel: Dựng SIEM và tạo analytics rules từ đầu
+// Nguồn: https://www.khongkho.com/xay-dung-siem-tu-dau-ket-noi-du-lieu-va-tao-analytics-rules/
+// Phần: Bước 7: Kiểm tra dữ liệu đã vào chưa
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Kiểm tra sign-in logs từ Entra ID
+SigninLogs
+| where TimeGenerated > ago(1h)
+| take 10
