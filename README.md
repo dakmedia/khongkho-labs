@@ -40,6 +40,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 | [`ngan-chan-ro-ri-source-code/`](ngan-chan-ro-ri-source-code/) | [Microsoft Purview DLP: Ngăn chặn rò rỉ source code](https://www.khongkho.com/ngan-chan-ro-ri-source-code/) |
 | [`passwordless-va-phishing-resistant-mfa/`](passwordless-va-phishing-resistant-mfa/) | [Passwordless: Triển khai passkey và MFA chống phishing](https://www.khongkho.com/passwordless-va-phishing-resistant-mfa/) |
 | [`purview-bao-ve-du-lieu-insider-risk/`](purview-bao-ve-du-lieu-insider-risk/) | [Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk](https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/) |
+| [`purview-dlp-ocr-ma-nguon-java/`](purview-dlp-ocr-ma-nguon-java/) | [Purview DLP: Chặn rò rỉ mã nguồn Java bằng OCR và SIT](https://www.khongkho.com/purview-dlp-ocr-ma-nguon-java/) |
 | [`security-copilot-cho-soc-analyst/`](security-copilot-cho-soc-analyst/) | [Security Copilot: Tóm tắt incident, viết KQL, phân tích script](https://www.khongkho.com/security-copilot-cho-soc-analyst/) |
 | [`sentinel-soar-tu-dong-xu-ly-incident/`](sentinel-soar-tu-dong-xu-ly-incident/) | [Sentinel SOAR: Tự động chặn user, báo Teams và tạo ticket](https://www.khongkho.com/sentinel-soar-tu-dong-xu-ly-incident/) |
 | [`shadow-it-phat-hien-ung-dung-saas/`](shadow-it-phat-hien-ung-dung-saas/) | [Shadow IT: Phát hiện ứng dụng OAuth và SaaS chưa được duyệt](https://www.khongkho.com/shadow-it-phat-hien-ung-dung-saas/) |
