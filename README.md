@@ -1,0 +1,35 @@
+# khongkho-labs
+
+Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó (khongkho.com)](https://www.khongkho.com) về Microsoft Security (Entra ID, Defender XDR, Purview, Intune, Sentinel) và AI Security.
+
+## Cách dùng
+
+- Mỗi thư mục ứng với một bài viết, tên thư mục trùng slug của bài. Trong mỗi thư mục có `README.md` liệt kê script và link về bài.
+- Script PowerShell dùng **Microsoft Graph PowerShell SDK** (không dùng module AzureAD/MSOnline đã ngừng hỗ trợ). Cài đặt:
+  ```powershell
+  Install-Module Microsoft.Graph -Scope CurrentUser
+  ```
+  Script Purview/Exchange dùng module `ExchangeOnlineManagement`.
+- Query KQL chạy trong **Advanced Hunting** (Microsoft Defender) hoặc **Microsoft Sentinel**.
+
+## Lưu ý quan trọng
+
+- Script đã được kiểm tra cú pháp nhưng **chưa được chạy trên tenant thật**. Hãy chạy thử trên tenant lab (bản trial hoặc tenant dev) trước.
+- Đọc phần **Điều kiện cần** (license, role, scope) và **Rollback** trong bài trước khi chạy trên tenant production.
+- Thay mọi giá trị mẫu (IP `203.0.113.x`, domain `contoso…`, tên nhóm) bằng giá trị của bạn. Không commit tenant ID, secret hay dữ liệu thật vào repo này.
+
+## Danh sách bài
+
+<!-- POSTS:START -->
+| Thư mục | Bài viết |
+|---|---|
+| [`conditional-access-cho-smb-7-policy/`](conditional-access-cho-smb-7-policy/) | [Conditional Access cho SMB: 7 policy thay Security defaults](https://www.khongkho.com/conditional-access-cho-smb-7-policy/) |
+<!-- POSTS:END -->
+
+## Góp ý
+
+Gặp lỗi khi chạy script? Mở [issue](https://github.com/dakmedia/khongkho-labs/issues) hoặc bình luận dưới bài viết trên khongkho.com.
+
+## Giấy phép
+
+[MIT](LICENSE)
