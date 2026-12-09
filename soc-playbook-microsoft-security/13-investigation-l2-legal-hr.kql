@@ -1,0 +1,15 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Investigation (L2 + Legal/HR)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let TargetObjectId = "<Object ID của user>";
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where AccountObjectId == TargetObjectId
+| where ActionType == "FileDownloaded"
+| extend Ext = tolower(extract(@"\.(\w+)$", 1, ObjectName))
+| where Ext in ("pdf", "docx", "xlsx", "zip", "pptx")
+| summarize FileCount = count(), FileList = make_set(ObjectName, 50)
+    by bin(Timestamp, 1d)
+| sort by Timestamp desc

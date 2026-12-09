@@ -1,0 +1,10 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1, 15 phút)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+UrlClickEvents
+| where Timestamp > ago(7d)
+| where AccountUpn =~ "lab-user01@<tenant>.onmicrosoft.com"
+| project Timestamp, Url, ActionType, IsClickedThrough, Workload, NetworkMessageId
+| sort by Timestamp desc

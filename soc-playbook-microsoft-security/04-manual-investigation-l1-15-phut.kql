@@ -1,0 +1,11 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1, 15 phút)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where InitiatedBy has "lab-user01@<tenant>.onmicrosoft.com"
+| where OperationName in ("Add user", "Add member to role",
+                          "Reset user password", "Update user")
+| project TimeGenerated, OperationName, Result, TargetResources

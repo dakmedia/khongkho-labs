@@ -1,0 +1,21 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let PhishSender = "<địa chỉ gửi phishing>";
+let PhishSubject = "<từ khóa trong subject>";
+let PhishDomain = "<domain phishing>";
+let MsgWithPhishUrl = EmailUrlInfo
+    | where Timestamp > ago(24h)
+    | where UrlDomain has PhishDomain
+    | distinct NetworkMessageId;
+EmailEvents
+| where Timestamp > ago(24h)
+| where SenderFromAddress =~ PhishSender
+    or Subject contains PhishSubject
+    or NetworkMessageId in (MsgWithPhishUrl)
+| summarize RecipientCount = dcount(RecipientEmailAddress),
+            DeliveredCount = countif(DeliveryAction == "Delivered"),
+            NotDeliveredCount = countif(DeliveryAction != "Delivered")
+    by SenderFromAddress, Subject

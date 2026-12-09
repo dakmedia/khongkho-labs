@@ -1,0 +1,18 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let PhishDomain = "<domain phishing>";
+let ClickedUsers = UrlClickEvents
+    | where Timestamp > ago(24h)
+    | where Url has PhishDomain
+    | summarize ClickTime = min(Timestamp) by AccountUpn = tolower(AccountUpn);
+EntraIdSignInEvents
+| where Timestamp > ago(24h)
+| extend AccountUpn = tolower(AccountUpn)
+| join kind=inner ClickedUsers on AccountUpn
+| where Timestamp > ClickTime
+| where RiskLevelAggregated in (10, 50, 100) or Country != "VN"
+| project AccountUpn, ClickTime, LoginTime = Timestamp, Country, IPAddress,
+          RiskLevelAggregated, ErrorCode

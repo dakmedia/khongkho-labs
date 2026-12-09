@@ -1,0 +1,15 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Dashboard KPIs trong Sentinel
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+SecurityIncident
+| where TimeGenerated > ago(30d)
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| where Status == "Closed"
+| summarize Total = count(),
+            FalsePositives = countif(Classification == "FalsePositive"),
+            TruePositives = countif(Classification == "TruePositive")
+    by Week = startofweek(ClosedTime)
+| extend FP_Rate = round(100.0 * FalsePositives / Total, 1)
+| sort by Week desc

@@ -1,0 +1,22 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Investigation (L2 + Legal/HR)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let TargetUpn = "lab-user01@<tenant>.onmicrosoft.com";
+let TargetObjectId = "<Object ID của user>";
+let Lookback = 30d;
+union
+    (CloudAppEvents
+        | where Timestamp > ago(Lookback) and AccountObjectId == TargetObjectId
+        | project EventTime = Timestamp, Source = "CloudAppEvents", Activity = ActionType,
+                  Detail = ObjectName, IPAddress, CountryCode),
+    (EntraIdSignInEvents
+        | where Timestamp > ago(Lookback) and AccountObjectId == TargetObjectId
+        | project EventTime = Timestamp, Source = "SignIn", Activity = Application,
+                  Detail = tostring(ErrorCode), IPAddress, CountryCode = Country),
+    (OfficeActivity
+        | where TimeGenerated > ago(Lookback) and UserId =~ TargetUpn
+        | project EventTime = TimeGenerated, Source = "OfficeActivity", Activity = Operation,
+                  Detail = OfficeObjectId, IPAddress = ClientIP, CountryCode = "")
+| sort by EventTime desc

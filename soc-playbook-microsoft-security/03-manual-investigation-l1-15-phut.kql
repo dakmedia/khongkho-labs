@@ -1,0 +1,12 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1, 15 phút)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let TargetObjectId = "<Object ID của user>";
+CloudAppEvents
+| where Timestamp > ago(7d)
+| where AccountObjectId == TargetObjectId
+| where ActionType == "FileDownloaded"
+| summarize Count = count(), Files = make_set(ObjectName, 20) by bin(Timestamp, 1h)
+| where Count > 20

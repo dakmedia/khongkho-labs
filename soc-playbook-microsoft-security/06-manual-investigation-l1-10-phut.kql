@@ -1,0 +1,13 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1, 10 phút)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let TargetDevice = "<device-name>";
+DeviceRegistryEvents
+| where Timestamp > ago(24h)
+| where DeviceName startswith TargetDevice
+| where RegistryKey has_any (
+    "\\Run", "\\RunOnce", "\\Services\\",
+    "\\Schedule\\TaskCache\\", "\\Winlogon")
+| project Timestamp, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName

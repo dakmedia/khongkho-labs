@@ -1,0 +1,16 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let PhishSender = "<địa chỉ gửi phishing>";
+EmailEvents
+| where Timestamp > ago(24h)
+| where SenderFromAddress =~ PhishSender
+| distinct NetworkMessageId
+| join kind=inner (
+    UrlClickEvents
+    | where Timestamp > ago(24h)
+    | project ClickTime = Timestamp, NetworkMessageId, AccountUpn, Url, ActionType, IsClickedThrough
+) on NetworkMessageId
+| project ClickTime, AccountUpn, Url, ActionType, IsClickedThrough

@@ -1,0 +1,17 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Dashboard KPIs trong Sentinel
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+SecurityIncident
+| where TimeGenerated > ago(30d)
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| where Status == "Closed"
+| extend TimeToTriageHours = (FirstModifiedTime - CreatedTime) / 1h,
+         TimeToCloseHours = (ClosedTime - CreatedTime) / 1h
+| summarize Incidents = count(),
+            AvgTriageHours = round(avg(TimeToTriageHours), 1),
+            P50CloseHours = round(percentile(TimeToCloseHours, 50), 1),
+            P90CloseHours = round(percentile(TimeToCloseHours, 90), 1)
+    by Week = startofweek(CreatedTime), Severity
+| sort by Week desc

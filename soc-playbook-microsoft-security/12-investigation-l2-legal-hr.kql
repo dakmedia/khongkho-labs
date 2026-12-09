@@ -1,0 +1,11 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Investigation (L2 + Legal/HR)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let TargetDevice = "<device-name>";
+DeviceEvents
+| where Timestamp > ago(30d)
+| where DeviceName startswith TargetDevice
+| where ActionType in ("UsbDriveMounted", "RemovableStoragePolicyTriggered")
+| project Timestamp, DeviceName, ActionType, InitiatingProcessAccountUpn, FolderPath, AdditionalFields

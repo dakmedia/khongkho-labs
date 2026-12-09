@@ -1,0 +1,13 @@
+// Bài: SOC playbook với Microsoft Security: Kiến trúc, runbook và KPI
+// Nguồn: https://www.khongkho.com/soc-playbook-microsoft-security/
+// Phần: Manual investigation (L1, 10 phút)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+let TargetDevice = "<device-name>";
+DeviceNetworkEvents
+| where Timestamp > ago(24h)
+| where DeviceName startswith TargetDevice
+| where RemotePort in (445, 3389, 22, 135, 139)
+| where RemoteIPType == "Private"
+| summarize Connections = count() by RemoteIP, RemotePort
+| sort by Connections desc
