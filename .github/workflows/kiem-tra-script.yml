@@ -1,0 +1,44 @@
+name: Kiểm tra script
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    name: Cú pháp PowerShell và PSScriptAnalyzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Kiểm tra cú pháp
+        shell: pwsh
+        run: |
+          $count = 0; $errors = 0
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $count++
+            $tokens = $null; $parseErrors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors)
+            foreach ($e in $parseErrors) {
+              Write-Output "::error file=$($_.FullName),line=$($e.Extent.StartLineNumber)::$($e.Message)"
+              $errors++
+            }
+          }
+          Write-Output "Đã kiểm tra $count file .ps1, $errors lỗi cú pháp."
+          if ($errors -gt 0) { exit 1 }
+
+      - name: PSScriptAnalyzer (mức Error)
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          $results = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
+          foreach ($r in $results) {
+            Write-Output "::error file=$($r.ScriptPath),line=$($r.Line)::$($r.RuleName): $($r.Message)"
+          }
+          Write-Output "PSScriptAnalyzer: $(@($results).Count) lỗi."
+          if (@($results).Count -gt 0) { exit 1 }

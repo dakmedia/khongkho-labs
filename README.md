@@ -1,5 +1,7 @@
 # khongkho-labs
 
+[![Kiểm tra script](https://github.com/dakmedia/khongkho-labs/actions/workflows/kiem-tra-script.yml/badge.svg)](https://github.com/dakmedia/khongkho-labs/actions/workflows/kiem-tra-script.yml)
+
 Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó (khongkho.com)](https://www.khongkho.com) về Microsoft Security (Entra ID, Defender XDR, Purview, Intune, Sentinel) và AI Security.
 
 ## Cách dùng
@@ -42,3 +44,9 @@ Gặp lỗi khi chạy script? Mở [issue](https://github.com/dakmedia/khongkho
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Góp ý và báo lỗi
+
+- Script chạy sai, cmdlet đổi tham số hoặc portal đổi menu: mở [issue](https://github.com/dakmedia/khongkho-labs/issues/new/choose) theo mẫu, nhớ che tenant ID, domain, email trước khi dán log.
+- Lỗ hổng bảo mật: báo riêng theo hướng dẫn trong [SECURITY.md](SECURITY.md), không mở issue công khai.
+- Muốn đóng góp script: xem [CONTRIBUTING.md](CONTRIBUTING.md).
