@@ -1,0 +1,12 @@
+// Bài: Security Copilot: Tóm tắt incident, viết KQL, phân tích script
+// Nguồn: https://www.khongkho.com/security-copilot-cho-soc-analyst/
+// Phần: Bước 4: Viết KQL từ ngôn ngữ tự nhiên
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+EntraIdSignInEvents
+| where Timestamp > ago(7d)
+| where ErrorCode == 0                          // chỉ sign-in thành công
+| where isnotempty(Country) and Country != "VN"
+| project Timestamp, AccountUpn, IPAddress, Country, City, AuthenticationRequirement
+| order by Timestamp desc
+// Kết quả mong đợi: sign-in thành công từ ngoài Việt Nam; AuthenticationRequirement là yêu cầu xác thực, không phải bằng chứng đã MFA

@@ -1,0 +1,11 @@
+// Bài: Security Copilot: Tóm tắt incident, viết KQL, phân tích script
+// Nguồn: https://www.khongkho.com/security-copilot-cho-soc-analyst/
+// Phần: Bước 4: Viết KQL từ ngôn ngữ tự nhiên
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+I have this KQL query that's returning too many results.
+Help me add filters to reduce false positives:
+
+DeviceProcessEvents
+| where FileName == "powershell.exe"
+| project Timestamp, DeviceName, ProcessCommandLine
