@@ -1,0 +1,9 @@
+// Bài: Defender for Cloud: CSPM và quét lỗ hổng cho Azure workloads
+// Nguồn: https://www.khongkho.com/defender-for-cloud-cspm-quet-lo-hong/
+// Phần: Xem thay đổi FIM
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Các thay đổi FIM ghi nhận trong 24 giờ qua
+MDCFileIntegrityMonitoringEvents
+| where TimeGenerated > ago(1d)
+| take 50
