@@ -1,0 +1,12 @@
+// Bài: Defender for Endpoint: Onboard thiết bị và bật ASR rules
+// Nguồn: https://www.khongkho.com/defender-for-endpoint-onboard-asr-rules/
+// Phần: Xem kết quả ASR trong Defender portal
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Các sự kiện ASR 14 ngày gần nhất, gom theo rule và chế độ (Audited hoặc Blocked)
+DeviceEvents
+| where Timestamp > ago(14d)
+| where ActionType startswith "Asr"
+| summarize Events = count(), Devices = dcount(DeviceId) by ActionType
+| order by Events desc
+// Kết quả mong đợi: giai đoạn 1 chủ yếu là các ActionType kết thúc bằng Audited
