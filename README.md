@@ -30,6 +30,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 | [`microsoft-365-business-premium-tinh-nang-bao-mat/`](microsoft-365-business-premium-tinh-nang-bao-mat/) | [Microsoft 365 Business Premium: 6 bước bảo mật nền tảng](https://www.khongkho.com/microsoft-365-business-premium-tinh-nang-bao-mat/) |
 | [`ngan-chan-ro-ri-source-code/`](ngan-chan-ro-ri-source-code/) | [Microsoft Purview DLP: Ngăn chặn rò rỉ source code](https://www.khongkho.com/ngan-chan-ro-ri-source-code/) |
 | [`purview-bao-ve-du-lieu-insider-risk/`](purview-bao-ve-du-lieu-insider-risk/) | [Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk](https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/) |
+| [`shadow-it-phat-hien-ung-dung-saas/`](shadow-it-phat-hien-ung-dung-saas/) | [Shadow IT: Phát hiện ứng dụng OAuth và SaaS chưa được duyệt](https://www.khongkho.com/shadow-it-phat-hien-ung-dung-saas/) |
 <!-- POSTS:END -->
 
 ## Góp ý

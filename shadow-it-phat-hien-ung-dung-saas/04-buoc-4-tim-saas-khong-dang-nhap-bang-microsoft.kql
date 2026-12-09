@@ -1,0 +1,32 @@
+// Bài: Shadow IT: Phát hiện ứng dụng OAuth và SaaS chưa được duyệt
+// Nguồn: https://www.khongkho.com/shadow-it-phat-hien-ung-dung-saas/
+// Phần: Bước 4: Tìm SaaS không đăng nhập bằng Microsoft
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Top domain bên ngoài được trình duyệt truy cập trong 30 ngày, loại trừ Microsoft và domain công ty
+// Cần Advanced Hunting (mọi user có Defender for Endpoint P2)
+let MinUsers = 3;
+let MultiPartSuffixes = dynamic(["com.vn", "net.vn", "org.vn", "edu.vn", "gov.vn",
+                                 "co.uk", "org.uk", "com.au", "co.jp", "com.sg", "com.cn"]);
+let Excluded = dynamic(["microsoft.com", "office.com", "office.net", "live.com", "windows.net",
+                        "microsoftonline.com", "sharepoint.com", "bing.com", "msn.com", "cloud.microsoft",
+                        "skype.com", "azure.com", "msauth.net", "msftauth.net",
+                        "contoso.com.vn"]);   // thay contoso.com.vn bằng domain công ty
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("msedge.exe", "chrome.exe", "firefox.exe")
+| where isnotempty(RemoteUrl)
+| extend Host = tolower(tostring(parse_url(iff(RemoteUrl startswith "http", RemoteUrl, strcat("https://", RemoteUrl))).Host))
+| where isnotempty(Host) and not(Host matches regex @"^\d{1,3}(\.\d{1,3}){3}$")
+| extend Parts = split(Host, ".")
+| extend N = array_length(Parts)
+| where N >= 2
+| extend Last2 = strcat(tostring(Parts[N - 2]), ".", tostring(Parts[N - 1]))
+| extend RootDomain = iff(N >= 3 and set_has_element(MultiPartSuffixes, Last2),
+                          strcat(tostring(Parts[N - 3]), ".", Last2), Last2)
+| where not(set_has_element(Excluded, RootDomain))
+| summarize Users = dcount(InitiatingProcessAccountName), Devices = dcount(DeviceName), Connections = count() by RootDomain
+| where Users >= MinUsers
+| order by Users desc
+| take 50
+// Kết quả mong đợi: tối đa 50 domain gốc (vd ten-dich-vu.com.vn chứ không phải com.vn) có từ 3 user trở lên truy cập
