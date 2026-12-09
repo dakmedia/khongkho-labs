@@ -32,6 +32,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 | [`purview-bao-ve-du-lieu-insider-risk/`](purview-bao-ve-du-lieu-insider-risk/) | [Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk](https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/) |
 | [`shadow-it-phat-hien-ung-dung-saas/`](shadow-it-phat-hien-ung-dung-saas/) | [Shadow IT: Phát hiện ứng dụng OAuth và SaaS chưa được duyệt](https://www.khongkho.com/shadow-it-phat-hien-ung-dung-saas/) |
 | [`trien-khai-microsoft-purview-information-protection-phan-1/`](trien-khai-microsoft-purview-information-protection-phan-1/) | [Purview Information Protection - Phần 1: Chuẩn bị thiết bị](https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-1/) |
+| [`trien-khai-microsoft-purview-information-protection-phan-2/`](trien-khai-microsoft-purview-information-protection-phan-2/) | [Purview Information Protection - Phần 2: Label và DLP](https://www.khongkho.com/trien-khai-microsoft-purview-information-protection-phan-2/) |
 <!-- POSTS:END -->
 
 ## Góp ý
