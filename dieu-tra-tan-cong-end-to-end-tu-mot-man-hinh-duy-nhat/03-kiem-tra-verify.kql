@@ -1,0 +1,11 @@
+// Bài: Defender XDR: Điều tra tấn công end-to-end trên một màn hình
+// Nguồn: https://www.khongkho.com/dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat/
+// Phần: Kiểm tra (Verify)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Alert do custom detection tạo trong 24 giờ qua
+AlertInfo
+| where Timestamp > ago(1d)
+| where Title has "Detect new mailbox forwarding rules"
+| project Timestamp, AlertId, Title, Severity, DetectionSource
+// Kết quả mong đợi: ít nhất một dòng, DetectionSource là Custom detection

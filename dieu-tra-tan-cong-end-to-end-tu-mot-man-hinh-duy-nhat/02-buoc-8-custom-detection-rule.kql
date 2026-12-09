@@ -1,0 +1,12 @@
+// Bài: Defender XDR: Điều tra tấn công end-to-end trên một màn hình
+// Nguồn: https://www.khongkho.com/dieu-tra-tan-cong-end-to-end-tu-mot-man-hinh-duy-nhat/
+// Phần: Bước 8: Custom detection rule
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Inbox rule mới hoặc bị sửa để chuyển tiếp, redirect email
+// Không cần lọc thời gian: custom detection tự áp lookback theo tần suất chạy
+CloudAppEvents
+| where ActionType in ("New-InboxRule", "Set-InboxRule")
+| where RawEventData has_any ("ForwardTo", "RedirectTo", "ForwardAsAttachmentTo")
+| project Timestamp, ReportId, AccountObjectId, AccountDisplayName, IPAddress, ActionType, RawEventData
+// Kết quả mong đợi: một dòng cho mỗi lần tạo hoặc sửa rule có chuyển tiếp, kèm IP của người thực hiện
