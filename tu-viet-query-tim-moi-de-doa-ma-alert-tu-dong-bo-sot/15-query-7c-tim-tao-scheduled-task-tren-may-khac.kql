@@ -1,0 +1,13 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Query 7c: Tìm tạo scheduled task trên máy khác
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "schtasks.exe"
+| where ProcessCommandLine contains "/create"
+// /s <tên máy> nghĩa là tạo task trên máy từ xa
+| where ProcessCommandLine matches regex @"(?i)\s/s\s+\S+"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+| sort by Timestamp desc

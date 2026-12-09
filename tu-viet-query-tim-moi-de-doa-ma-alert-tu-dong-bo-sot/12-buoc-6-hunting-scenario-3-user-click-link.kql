@@ -1,0 +1,17 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Bước 6: Hunting scenario 3, user click link phishing
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+UrlClickEvents
+| where Timestamp > ago(7d)
+| where ThreatTypes has_any ("Phish", "Malware")
+| where ActionType == "ClickAllowed" or tobool(IsClickedThrough)
+| join kind=leftouter (
+    EmailEvents
+    | where Timestamp > ago(10d)
+    | distinct NetworkMessageId, SenderFromAddress, Subject
+) on NetworkMessageId
+| project Timestamp, AccountUpn, Workload, Url, ActionType, IsClickedThrough,
+          ThreatTypes, SenderFromAddress, Subject
+| sort by Timestamp desc

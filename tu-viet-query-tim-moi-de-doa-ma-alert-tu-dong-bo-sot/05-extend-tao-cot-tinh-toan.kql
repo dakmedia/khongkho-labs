@@ -1,0 +1,10 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: extend (tạo cột tính toán)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+DeviceProcessEvents
+| where Timestamp > ago(24h)
+| extend CommandLength = strlen(ProcessCommandLine)
+| where CommandLength > 1000
+| project Timestamp, DeviceName, CommandLength, ProcessCommandLine

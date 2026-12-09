@@ -1,0 +1,17 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Bước 8: Hunting scenario 5, mass download và role admin mới
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+CloudAppEvents
+| where Timestamp > ago(7d)
+| where ActionType == "FileDownloaded"
+| where Application in ("Microsoft SharePoint Online", "Microsoft OneDrive for Business")
+| summarize DownloadCount = count(),
+            FileList = make_set(ObjectName, 20),
+            FirstDownload = min(Timestamp),
+            LastDownload = max(Timestamp)
+    by AccountObjectId, AccountDisplayName, IPAddress, bin(Timestamp, 1h)
+| where DownloadCount > 50
+| extend DurationMinutes = datetime_diff("minute", LastDownload, FirstDownload)
+| sort by DownloadCount desc

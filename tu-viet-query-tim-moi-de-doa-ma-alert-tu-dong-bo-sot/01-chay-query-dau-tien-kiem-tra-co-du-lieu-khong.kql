@@ -1,0 +1,8 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Chạy query đầu tiên kiểm tra có dữ liệu không
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+DeviceEvents
+| take 10
+// Kết quả mong đợi: 10 dòng sự kiện từ các thiết bị đã onboard

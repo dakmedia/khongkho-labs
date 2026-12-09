@@ -1,0 +1,24 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Bước 9: Kết hợp nhiều bảng, tìm compromise chain hoàn chỉnh
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Phần 1: email phishing đã deliver trong 7 ngày
+let PhishingRecipients =
+    EmailEvents
+    | where Timestamp > ago(7d)
+    | where ThreatTypes has "Phish"
+    | where DeliveryAction == "Delivered"
+    | project EmailTime = Timestamp, RecipientObjectId, RecipientEmailAddress,
+              NetworkMessageId, Subject, SenderFromAddress;
+// Phần 2: process đáng ngờ do chính user đó chạy, sau khi nhận email
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("powershell.exe", "wscript.exe", "cscript.exe", "mshta.exe")
+| where isnotempty(AccountObjectId)
+| project Timestamp, DeviceName, AccountObjectId, AccountUpn, FileName, ProcessCommandLine
+| join kind=inner (PhishingRecipients) on $left.AccountObjectId == $right.RecipientObjectId
+| where Timestamp > EmailTime
+| project EmailTime, Timestamp, DeviceName, AccountUpn,
+          Subject, SenderFromAddress, FileName, ProcessCommandLine
+| sort by Timestamp asc

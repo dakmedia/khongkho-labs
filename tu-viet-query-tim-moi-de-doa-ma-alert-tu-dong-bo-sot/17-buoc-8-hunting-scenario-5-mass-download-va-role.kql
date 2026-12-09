@@ -1,0 +1,12 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Bước 8: Hunting scenario 5, mass download và role admin mới
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+CloudAppEvents
+| where Timestamp > ago(30d)
+| where ActionType == "Add member to role."
+| where RawEventData has "Global Administrator"
+| project Timestamp, AccountDisplayName, AccountObjectId, IPAddress, RawEventData
+| sort by Timestamp desc
+// Kết quả mong đợi: chỉ có các lần gán role đã được duyệt (ví dụ kích hoạt qua PIM)

@@ -1,0 +1,24 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Bước 5: Hunting scenario 2, tìm impossible travel
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+EntraIdSignInEvents
+| where Timestamp > ago(7d)
+| where ErrorCode == 0                       // chỉ sign-in thành công
+| where isnotempty(Country)
+| project Timestamp, AccountObjectId, AccountUpn, IPAddress, Country, City
+| sort by AccountObjectId asc, Timestamp asc
+| extend PrevAccount = prev(AccountObjectId, 1),
+         PrevTimestamp = prev(Timestamp, 1),
+         PrevCountry = prev(Country, 1),
+         PrevCity = prev(City, 1),
+         PrevIPAddress = prev(IPAddress, 1)
+| where AccountObjectId == PrevAccount
+| extend TimeDiffMinutes = datetime_diff("minute", Timestamp, PrevTimestamp)
+| where TimeDiffMinutes < 120 and Country != PrevCountry
+| project AccountUpn,
+          PrevLogin = PrevTimestamp, PrevCountry, PrevCity, PrevIPAddress,
+          CurrentLogin = Timestamp, Country, City, IPAddress,
+          TimeDiffMinutes
+| sort by TimeDiffMinutes asc

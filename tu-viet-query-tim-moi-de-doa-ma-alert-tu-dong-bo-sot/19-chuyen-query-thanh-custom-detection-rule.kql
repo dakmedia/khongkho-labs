@@ -1,0 +1,10 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: Chuyển query thành custom detection rule
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+DeviceProcessEvents
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where ProcessCommandLine matches regex @"(?i)\s-e[a-z]*\s+[A-Za-z0-9+/=]{20,}"
+| project Timestamp, DeviceId, DeviceName, ReportId, AccountObjectId, AccountName, ProcessCommandLine
+// Kết quả mong đợi: mỗi dòng là một lần chạy PowerShell có encoded command, đủ cột để map Device và User

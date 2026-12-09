@@ -1,0 +1,9 @@
+// Bài: Advanced Hunting với KQL: Tìm mối đe dọa mà alert bỏ sót
+// Nguồn: https://www.khongkho.com/tu-viet-query-tim-moi-de-doa-ma-alert-tu-dong-bo-sot/
+// Phần: summarize (tổng hợp, đếm, thống kê)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+DeviceNetworkEvents
+| where Timestamp > ago(24h)
+| summarize ConnectionCount = count() by DeviceName, RemoteIP
+| sort by ConnectionCount desc
