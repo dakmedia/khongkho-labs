@@ -25,6 +25,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 <!-- POSTS:START -->
 | Thư mục | Bài viết |
 |---|---|
+| [`chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox/`](chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox/) | [Endpoint DLP: Chặn upload dữ liệu lên Google Drive và Dropbox](https://www.khongkho.com/chan-upload-du-lieu-nhay-cam-len-google-drive-dropbox/) |
 | [`chong-ransomware-asr-onedrive/`](chong-ransomware-asr-onedrive/) | [Chống ransomware: ASR, Controlled folder access và OneDrive](https://www.khongkho.com/chong-ransomware-asr-onedrive/) |
 | [`conditional-access-cho-smb-7-policy/`](conditional-access-cho-smb-7-policy/) | [Conditional Access cho SMB: 7 policy thay Security defaults](https://www.khongkho.com/conditional-access-cho-smb-7-policy/) |
 | [`conditional-access-nang-cao-policy-matrix/`](conditional-access-nang-cao-policy-matrix/) | [Conditional Access nâng cao: Policy matrix và thiết bị compliant](https://www.khongkho.com/conditional-access-nang-cao-policy-matrix/) |
