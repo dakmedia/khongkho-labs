@@ -1,0 +1,17 @@
+// Bài: Copilot và AI Chat: Chặn rò rỉ dữ liệu khách hàng
+// Nguồn: https://www.khongkho.com/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/
+// Phần: Kiểm tra (Verify)
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Ai đã gặp cảnh báo hoặc bị chặn khi mở dịch vụ AI trong 7 ngày (cần Advanced Hunting)
+let aiDomains = dynamic(["chatgpt.com", "openai.com", "gemini.google.com", "claude.ai",
+                         "perplexity.ai", "deepseek.com", "poe.com"]);
+DeviceEvents
+| where Timestamp > ago(7d)
+| where ActionType in ("SmartScreenUrlWarning", "ExploitGuardNetworkProtectionAudited", "ExploitGuardNetworkProtectionBlocked")
+| where RemoteUrl has_any (aiDomains)
+| extend AF = parse_json(AdditionalFields)
+| extend ResponseCategory = tostring(AF.ResponseCategory), IsAudit = tostring(AF.IsAudit)
+| project Timestamp, DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, ActionType, RemoteUrl, ResponseCategory, IsAudit
+| order by Timestamp desc
+// Kết quả mong đợi: có dòng của LAB-WIN11-01 cho chatgpt.com (msedge.exe với SmartScreenUrlWarning, chrome.exe với ExploitGuardNetworkProtection...)

@@ -24,6 +24,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 | Thư mục | Bài viết |
 |---|---|
 | [`conditional-access-cho-smb-7-policy/`](conditional-access-cho-smb-7-policy/) | [Conditional Access cho SMB: 7 policy thay Security defaults](https://www.khongkho.com/conditional-access-cho-smb-7-policy/) |
+| [`copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/`](copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/) | [Copilot và AI Chat: Chặn rò rỉ dữ liệu khách hàng](https://www.khongkho.com/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/) |
 | [`global-secure-access-thay-vpn/`](global-secure-access-thay-vpn/) | [Global Secure Access: Thay VPN, lọc web và bảo vệ truy cập AI](https://www.khongkho.com/global-secure-access-thay-vpn/) |
 | [`microsoft-365-business-premium-tinh-nang-bao-mat/`](microsoft-365-business-premium-tinh-nang-bao-mat/) | [Microsoft 365 Business Premium: 6 bước bảo mật nền tảng](https://www.khongkho.com/microsoft-365-business-premium-tinh-nang-bao-mat/) |
 | [`ngan-chan-ro-ri-source-code/`](ngan-chan-ro-ri-source-code/) | [Microsoft Purview DLP: Ngăn chặn rò rỉ source code](https://www.khongkho.com/ngan-chan-ro-ri-source-code/) |

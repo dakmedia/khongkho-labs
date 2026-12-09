@@ -1,0 +1,17 @@
+// Bài: Copilot và AI Chat: Chặn rò rỉ dữ liệu khách hàng
+// Nguồn: https://www.khongkho.com/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/
+// Phần: Bước 1: Đo mức sử dụng AI bên ngoài
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Truy cập tới các dịch vụ AI phổ biến trong 30 ngày, theo người dùng và máy
+// Cần Advanced Hunting (Defender for Endpoint P2)
+let aiDomains = dynamic(["chatgpt.com", "openai.com", "gemini.google.com", "claude.ai",
+                         "perplexity.ai", "deepseek.com", "poe.com"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteUrl has_any (aiDomains)
+| extend Domain = tostring(parse_url(iff(RemoteUrl startswith "http", RemoteUrl, strcat("https://", RemoteUrl))).Host)
+| summarize Connections = count(), Days = dcount(bin(Timestamp, 1d))
+    by InitiatingProcessAccountName, DeviceName, Domain
+| order by Connections desc
+// Kết quả mong đợi: mỗi dòng là một cặp người dùng + máy + domain AI, kèm số kết nối và số ngày có truy cập
