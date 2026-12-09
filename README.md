@@ -27,6 +27,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 |---|---|
 | [`chong-ransomware-asr-onedrive/`](chong-ransomware-asr-onedrive/) | [Chống ransomware: ASR, Controlled folder access và OneDrive](https://www.khongkho.com/chong-ransomware-asr-onedrive/) |
 | [`conditional-access-cho-smb-7-policy/`](conditional-access-cho-smb-7-policy/) | [Conditional Access cho SMB: 7 policy thay Security defaults](https://www.khongkho.com/conditional-access-cho-smb-7-policy/) |
+| [`conditional-access-nang-cao-policy-matrix/`](conditional-access-nang-cao-policy-matrix/) | [Conditional Access nâng cao: Policy matrix và thiết bị compliant](https://www.khongkho.com/conditional-access-nang-cao-policy-matrix/) |
 | [`copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/`](copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/) | [Copilot và AI Chat: Chặn rò rỉ dữ liệu khách hàng](https://www.khongkho.com/copilot-va-ai-chat-chan-ro-ri-du-lieu-khach-hang/) |
 | [`global-secure-access-thay-vpn/`](global-secure-access-thay-vpn/) | [Global Secure Access: Thay VPN, lọc web và bảo vệ truy cập AI](https://www.khongkho.com/global-secure-access-thay-vpn/) |
 | [`microsoft-365-business-premium-tinh-nang-bao-mat/`](microsoft-365-business-premium-tinh-nang-bao-mat/) | [Microsoft 365 Business Premium: 6 bước bảo mật nền tảng](https://www.khongkho.com/microsoft-365-business-premium-tinh-nang-bao-mat/) |
