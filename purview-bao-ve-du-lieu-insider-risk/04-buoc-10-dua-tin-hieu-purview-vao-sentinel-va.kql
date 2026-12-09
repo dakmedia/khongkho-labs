@@ -1,0 +1,28 @@
+// Bài: Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk
+// Nguồn: https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/
+// Phần: Bước 10: Đưa tín hiệu Purview vào Sentinel và Defender XDR
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Chạy trong Microsoft Defender portal → Advanced hunting
+// Tìm user vừa có alert DLP, vừa có alert Insider Risk Management, vừa có alert Defender for Endpoint trong 7 ngày
+let lookback = 7d;
+AlertInfo
+| where Timestamp > ago(lookback)
+| extend Source = case(ServiceSource contains "Data Loss Prevention", "DLP",
+                       ServiceSource contains "Insider Risk", "IRM",
+                       ServiceSource contains "Defender for Endpoint", "MDE",
+                       "Other")
+| where Source != "Other"
+| join kind=inner (
+    AlertEvidence
+    | where Timestamp > ago(lookback)
+    | where EntityType == "User" and isnotempty(AccountUpn)
+    | distinct AlertId, AccountUpn
+  ) on AlertId
+| summarize DLPCount = dcountif(AlertId, Source == "DLP"),
+            IRMCount = dcountif(AlertId, Source == "IRM"),
+            MDECount = dcountif(AlertId, Source == "MDE")
+    by AccountUpn
+| where DLPCount > 2 and IRMCount > 0 and MDECount > 0
+| sort by DLPCount desc
+// Kết quả mong đợi: mỗi dòng là một UPN có đủ 3 loại alert; không có dòng nào nghĩa là chưa có user khớp cả 3 dấu hiệu

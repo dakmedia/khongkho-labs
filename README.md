@@ -26,6 +26,7 @@ Script và mẫu cấu hình đi kèm các bài hands-on trên blog [Không Khó
 | [`conditional-access-cho-smb-7-policy/`](conditional-access-cho-smb-7-policy/) | [Conditional Access cho SMB: 7 policy thay Security defaults](https://www.khongkho.com/conditional-access-cho-smb-7-policy/) |
 | [`global-secure-access-thay-vpn/`](global-secure-access-thay-vpn/) | [Global Secure Access: Thay VPN, lọc web và bảo vệ truy cập AI](https://www.khongkho.com/global-secure-access-thay-vpn/) |
 | [`ngan-chan-ro-ri-source-code/`](ngan-chan-ro-ri-source-code/) | [Microsoft Purview DLP: Ngăn chặn rò rỉ source code](https://www.khongkho.com/ngan-chan-ro-ri-source-code/) |
+| [`purview-bao-ve-du-lieu-insider-risk/`](purview-bao-ve-du-lieu-insider-risk/) | [Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk](https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/) |
 <!-- POSTS:END -->
 
 ## Góp ý

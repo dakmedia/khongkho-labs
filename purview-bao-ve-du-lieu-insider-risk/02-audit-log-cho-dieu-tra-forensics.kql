@@ -1,0 +1,16 @@
+// Bài: Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk
+// Nguồn: https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/
+// Phần: Audit log cho điều tra forensics
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Chạy trong Microsoft Sentinel (Logs): hoạt động Office của một user nghi bị compromise trong 7 ngày
+let targetUser = "lab-user01@contoso.onmicrosoft.com";   // thay bằng UPN cần điều tra
+OfficeActivity
+| where TimeGenerated > ago(7d)
+| where UserId =~ targetUser
+| where Operation in ("MailboxLogin", "Send", "MoveToDeletedItems", "MailItemsAccessed",
+                      "FileDownloaded", "SearchQueryInitiatedExchange", "SearchQueryInitiatedSharePoint")
+| project TimeGenerated, OfficeWorkload, Operation, ClientIP, UserAgent, SourceFileName, DestinationFileName
+| sort by TimeGenerated desc
+// Kết quả mong đợi: danh sách hoạt động, mới nhất ở trên. Không có dòng nào: kiểm tra lại UPN, connector,
+// và license Audit Premium (một số sự kiện như SearchQueryInitiated* chỉ có với Premium)

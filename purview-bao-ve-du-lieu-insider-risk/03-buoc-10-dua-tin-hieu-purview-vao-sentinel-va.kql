@@ -1,0 +1,11 @@
+// Bài: Microsoft Purview: Bảo vệ dữ liệu từ phân loại đến Insider Risk
+// Nguồn: https://www.khongkho.com/purview-bao-ve-du-lieu-insider-risk/
+// Phần: Bước 10: Đưa tín hiệu Purview vào Sentinel và Defender XDR
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Kiểm tra dữ liệu Microsoft 365 đã vào workspace trong 1 giờ qua
+OfficeActivity
+| where TimeGenerated > ago(1h)
+| summarize count() by OfficeWorkload, Operation
+| sort by count_ desc
+// Kết quả mong đợi: có dòng cho các workload Exchange, SharePoint, Teams; bảng trống nghĩa là connector chưa có dữ liệu
