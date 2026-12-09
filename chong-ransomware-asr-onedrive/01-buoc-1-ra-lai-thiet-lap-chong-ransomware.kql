@@ -1,0 +1,16 @@
+// Bài: Chống ransomware: ASR, Controlled folder access và OneDrive
+// Nguồn: https://www.khongkho.com/chong-ransomware-asr-onedrive/
+// Phần: Bước 1: Rà lại thiết lập chống ransomware
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Thiết lập liên quan ransomware đang KHÔNG đạt trên từng máy (cần Advanced Hunting, MDE P2)
+DeviceTvmSecureConfigurationAssessment
+| where IsApplicable == true and IsCompliant == false
+| join kind=inner (
+    DeviceTvmSecureConfigurationAssessmentKB
+    | project ConfigurationId, ConfigurationName
+  ) on ConfigurationId
+| where ConfigurationName has_any ("Tamper", "ransomware", "credential", "Controlled")
+| summarize Devices = dcount(DeviceId), DeviceList = make_set(DeviceName, 20) by ConfigurationName
+| order by Devices desc
+// Kết quả mong đợi: bảng rỗng; nếu có dòng, mỗi dòng là một thiết lập kèm số máy và tên máy chưa đạt

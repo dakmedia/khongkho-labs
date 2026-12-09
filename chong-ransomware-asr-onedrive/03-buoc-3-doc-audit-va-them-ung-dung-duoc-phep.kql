@@ -1,0 +1,12 @@
+// Bài: Chống ransomware: ASR, Controlled folder access và OneDrive
+// Nguồn: https://www.khongkho.com/chong-ransomware-asr-onedrive/
+// Phần: Bước 3: Đọc audit và thêm ứng dụng được phép
+// Lưu ý: đã kiểm tra cú pháp, CHƯA chạy trên tenant thật. Hãy chạy thử trên tenant lab trước.
+
+// Ứng dụng sẽ bị Controlled folder access chặn, 14 ngày (cần Advanced Hunting, MDE P2)
+DeviceEvents
+| where Timestamp > ago(14d)
+| where ActionType == "ControlledFolderAccessViolationAudited"
+| summarize Events = count(), Devices = dcount(DeviceName) by InitiatingProcessFileName, InitiatingProcessFolderPath
+| order by Events desc
+// Kết quả mong đợi: danh sách tiến trình hay ghi vào thư mục được bảo vệ, kèm số sự kiện và số máy
